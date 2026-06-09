@@ -6,7 +6,10 @@ SkillFishOS ships a **signed APT repository** (codename `aetherium`) that delive
 
 - Built with **reprepro** on the build machine; suite **`aetherium`**, component `main`, architectures **`amd64 i386 source`**, GPG-signed.
 - Served primarily from **GitHub Pages**: <https://mtsistemi.github.io/SkillFishOS>
-- Mirrored on OVH: <https://skillfishos.com/apt>
+- Mirror 2 — OVH: <https://skillfishos.com/apt>
+- Mirror 3 — SourceForge Project Web: <https://skillfishos.sourceforge.io/apt>
+
+All three serve the same signed tree, so any of them can be used in `skillfishos.sources` by swapping the `URIs:` line — the signature check is identical.
 
 ## Client setup (already on the ISO)
 
