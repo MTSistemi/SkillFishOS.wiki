@@ -14,6 +14,10 @@ SkillFishOS ships the **tools**, not the games — you bring your own games and 
 
 Some titles — like *Black Myth: Wukong* gameplay — are **CPU/draw-call bound**: FPS don't scale with resolution or GPU clock. There, **CPU** stability and good cooling matter more than GPU clock. Other workloads (and the Wukong benchmark flythrough) **are** GPU-bound and benefit from the Tuner's **Performance** [[GPU Governor and Tuning|governor mode]]. See [[Benchmarks]].
 
+## Console mode
+
+Install `skillfish-console` and a **"SkillFishOS Console (Big Picture)"** entry appears on the SDDM login screen: it boots straight into Steam's gamepad UI inside gamescope, SteamOS-style. Quitting Steam returns to the login screen. Session log: `~/.local/state/skillfish-console.log`. Resolution/refresh can be overridden with `GAMESCOPE_W/H/R`.
+
 ## Emulation
 
 - **EmuDeck** to install and configure emulators in a few clicks.

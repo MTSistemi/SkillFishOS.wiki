@@ -10,6 +10,8 @@ SkillFishOS ships a suite of **native PyQt6 apps**, grouped under a dedicated **
 | **Kernel Manager** | `skillfish-kernel-manager` | Pick the boot kernel (default/once) and **completely uninstall** old kernels |
 | **ISO Mount** | `skillfish-iso-mount` | Mount/unmount disk images from the Dolphin context menu (udisks2, no GNOME) |
 | **[[SkillFishOS Hub\|SkillFishOS-Hub]]** | `skillfish-hub` | Discover-style software centre across APT + Flatpak + Snap |
+| **Base** | `skillfish-base` | Hardware **watchdog** (auto-reboot on hard hangs) + boot-time **freeze detector** with desktop notification |
+| **Console** | `skillfish-console` | SteamOS-style **"SkillFishOS Console (Big Picture)"** session on the SDDM login screen |
 
 ## The "SkillFishOS" menu
 

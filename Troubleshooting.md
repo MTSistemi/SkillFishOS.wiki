@@ -8,6 +8,10 @@
 
 **Fix (already shipped):** SkillFishOS uses a **smooth multi-point voltage curve** (`350/700, 1500/900, 2000/1000, 2200/1000`), **caps the GPU max at 2200 MHz @ 1000 mV**, and reloads the governor **gently** (stop → settle → start). If you've manually pushed clocks/voltage, reset the GPU section in the **[[SkillFishOS Tuner]]** (or set the max back to 2200/1000). See [[GPU Governor and Tuning]]. Never use `power_dpm_force_performance_level` / `pp_dpm_sclk` — they don't control this GPU.
 
+## "The system recovered from a freeze" notification
+
+`skillfish-base` detects an unclean previous shutdown at boot (hard hang → watchdog reset, or power loss), logs it to `/var/log/skillfish-freeze.log` and notifies you. If you see it more than once, your overclock/undervolt profile is probably unstable: open the **[[SkillFishOS Tuner]]** and step down one notch with the 🎰 wizards. The hardware watchdog reboots the board automatically ~2 minutes into a hard hang.
+
 ## Display: no signal / black screen after sleep
 
 The BC-250's DisplayPort **HPD (hot-plug detect) is broken**. A daemon (`skillfish-dp-hotswap`) watches the EDID and re-detects the monitor. If a screen stays black, unplug/replug the cable or toggle the input.
