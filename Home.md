@@ -23,7 +23,7 @@ The BC-250 is fantastic value but a difficult target: non-standard SMU clock con
 ## Start here
 
 - 📥 **[[Installation]]** — editions, download, installer, first boot
-- 🐧 **[[Kernel]]** — the custom `linux-tkg` 7.0.11, three flavours
+- 🐧 **[[Kernel]]** — the custom `linux-tkg` 7.2.0, three flavours
 - 🎛️ **[[SkillFishOS Tuner]]** — overclock/undervolt/fan/VRAM/CU, no terminal
 - 🛒 **[[SkillFishOS Hub]]** — the Discover-style software centre (APT + Flatpak + Snap)
 - 📦 **[[APT Repository]]** — the signed `aetherium` repo & how updates work

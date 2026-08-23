@@ -1,6 +1,6 @@
 # Kernel
 
-SkillFishOS ships a custom **`linux-tkg` 7.0.11-skillfishos** kernel, built from [Frogging-Family/linux-tkg](https://github.com/Frogging-Family/linux-tkg) with BC-250 patches.
+SkillFishOS ships a custom **`linux-tkg` 7.2.0-skillfishos** kernel, built from [Frogging-Family/linux-tkg](https://github.com/Frogging-Family/linux-tkg) with BC-250 patches.
 
 ## What's in it
 
@@ -28,7 +28,7 @@ The full kernel image is ~152 MB, which exceeds the GitHub Pages 100 MB limit, s
 sudo apt install skillfishos-kernel
 ```
 
-The `skillfishos-kernel` package is a few KB; its `postinst` schedules an out-of-band `systemd-run` unit that waits for the dpkg lock, downloads the real `.deb` from the [Release](https://github.com/MTSistemi/SkillFishOS/releases/tag/kernel-7.0.11-skillfishos) and installs it.
+The `skillfishos-kernel` package is a few KB; its `postinst` schedules an out-of-band `systemd-run` unit that waits for the dpkg lock, downloads the real `.deb` from the [Release](https://github.com/MTSistemi/SkillFishOS/releases/tag/kernel-7.2.0-skillfishos) and installs it.
 
 > ⚠️ The full kernel `.deb` must **never** be `dpkg -i`-ed from inside another package's `postinst` — that deadlocks the dpkg lock (exit 100). The wrapper sidesteps this with the out-of-band unit.
 

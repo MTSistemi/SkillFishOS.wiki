@@ -4,9 +4,19 @@ SkillFishOS can run **local LLMs on the BC-250's integrated GPU**, accelerated i
 
 ## The stack
 
-- **Ollama** as the model runner, accelerated via **Vulkan** on the *Cyan Skillfish* GPU.
-- **OpenWebUI** as the chat front-end.
-- A one-click **AI panel** (`skillfish-ai-panel`) that starts/stops the whole stack.
+- **Unsloth Studio** as the engine, accelerated via **Vulkan** on the *Cyan Skillfish* GPU.
+  It is a single native service that provides both the chat interface and an
+  OpenAI-compatible API, listening on `127.0.0.1:8888`.
+- A one-click **AI panel** (`skillfish-ai-panel`) that starts and stops it.
+- The **Remote Manager** proxies it at `/unsloth`, so the same engine is reachable
+  from another machine on the LAN without opening a second port.
+
+It used to be Ollama plus OpenWebUI in three Docker containers with a ~6.5 GB
+custom image. That is gone since 26.08: one service, no Docker.
+
+**Why Vulkan matters here:** measured on this hardware, the same model runs at
+about **210 tokens/s on the GPU against 41 on the CPU**. It is not a rounding
+difference, it is the whole reason on-device AI is usable on this board.
 
 ## The AI panel
 
