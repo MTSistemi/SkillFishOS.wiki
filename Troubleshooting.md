@@ -24,6 +24,18 @@ The BC-250's DisplayPort **HPD (hot-plug detect) is broken**. A daemon (`skillfi
 
 Every `apt` transaction takes a Btrfs snapshot **before and after**. Reboot, pick the pre-update snapshot from the **GRUB** menu, and you're back. `@home` is separate, so user data is untouched. See [[APT Repository]].
 
+## The machine stops right after GRUB (Secure Boot)
+
+**Symptom:** GRUB appears, you pick SkillFishOS, and the machine stops. A dead underscore, a `grub>` prompt, or an immediate power-off — but never a kernel message. It looks like the boot loader loaded nothing at all, because that is exactly what happened.
+
+**Cause:** **Secure Boot**. SkillFishOS builds its own kernel, and a machine with Secure Boot enabled — how nearly every PC leaves the factory — refuses to run code it has no signature for. GRUB starts (it is signed by Debian), hands over to our kernel, and the firmware stops it there. Nothing is written anywhere, which is why the screen just sits.
+
+**Fix today: turn Secure Boot off** in your firmware setup, usually under *Security* or *Boot*. Nothing else about the machine changes.
+
+**What is coming:** the kernel is now signed with a SkillFishOS key, and `skillfish-secureboot` enrols that key in your firmware so Secure Boot will accept it — you run it once, confirm on the blue screen at the next start, and the machine boots with Secure Boot on like any other system. The tool already ships in `skillfish-base`; the **signed kernel does not yet**, so until the next release Secure Boot still has to be off. We will say so here when that changes.
+
+> The first boot from a USB stick always needs Secure Boot off, even afterwards: a key cannot be enrolled before the machine has started at least once.
+
 ## The kernel didn't update
 
 The kernel is delivered by the thin `skillfishos-kernel` wrapper, which fetches the full image from a GitHub Release out-of-band. If it didn't apply, check `systemctl status skillfishos-kernel-install` and re-run `sudo apt install --reinstall skillfishos-kernel`. See [[Kernel]].

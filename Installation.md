@@ -22,6 +22,14 @@ sudo dd if=SkillFishOS-26.06-Aetherium-BC250-amd64.iso of=/dev/sdX bs=4M status=
 
 (or balenaEtcher / Ventoy / Rufus). Replace `/dev/sdX` with your USB device — double-check it.
 
+## Secure Boot
+
+**Turn Secure Boot off before you write the stick.** SkillFishOS builds its own kernel, and a machine with Secure Boot enabled refuses to start code it has no signature for: GRUB comes up, hands over, and nothing happens. The setting is in your firmware setup, usually under *Security* or *Boot*.
+
+We are fixing this properly rather than asking people to live with it. The kernel is signed with a SkillFishOS key, and `skillfish-secureboot` enrols that key in your firmware — once, with a confirmation on the firmware's own blue screen, so the decision stays yours and in front of the machine. The tool already ships in `skillfish-base`; the signed kernel arrives with the next release, and this page will say so when it does. Booting the installer from a stick will always need Secure Boot off, because a key cannot be enrolled before the machine has run once.
+
+See **[[Troubleshooting#the-machine-stops-right-after-grub-secure-boot]]** if you are already stuck.
+
 ## Install
 
 1. Boot the USB stick (the live desktop comes up in English).
