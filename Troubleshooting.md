@@ -32,7 +32,22 @@ Every `apt` transaction takes a Btrfs snapshot **before and after**. Reboot, pic
 
 **Fix today: turn Secure Boot off** in your firmware setup, usually under *Security* or *Boot*. Nothing else about the machine changes.
 
-**What is coming:** the kernel is now signed with a SkillFishOS key, and `skillfish-secureboot` enrols that key in your firmware so Secure Boot will accept it — you run it once, confirm on the blue screen at the next start, and the machine boots with Secure Boot on like any other system. The tool already ships in `skillfish-base`; the **signed kernel does not yet**, so until the next release Secure Boot still has to be off. We will say so here when that changes.
+**Fix, on an installed system:** the published kernel is now **signed** with a SkillFishOS key, and `skillfish-secureboot` enrols that key in your firmware so Secure Boot accepts it. You do it once:
+
+```bash
+sudo /usr/local/bin/skillfish-secureboot --registra
+```
+
+It queues the request and explains the rest in your own language; at the next start a blue screen asks you to confirm — the decision stays yours, in front of the machine. From then on SkillFishOS boots with Secure Boot on like any other system.
+
+⚠️ **If the kernel was already installed before 27 August 2026, you still have the unsigned one.** The kernel package skips the download when that version is already present, so it will not fetch the signed build on its own. Replace it by hand — this is tested, not guessed:
+
+```bash
+curl -fLO https://github.com/MTSistemi/SkillFishOS/releases/download/kernel-7.2.0-skillfishos/linux-image-7.2.0-skillfishos_7.2.0-1_amd64.deb
+sudo dpkg -i linux-image-7.2.0-skillfishos_7.2.0-1_amd64.deb
+```
+
+Use the file name that matches your kernel — `-generic`, `-slim` or `-x64` if that is what you run. Check what you have with `uname -r`, and confirm the result with `sbverify --list /boot/vmlinuz-$(uname -r)`: it should name **SkillFishOS Secure Boot**.
 
 > The first boot from a USB stick always needs Secure Boot off, even afterwards: a key cannot be enrolled before the machine has started at least once.
 
