@@ -32,3 +32,22 @@ difference, it is the whole reason on-device AI is usable on this board.
 - Unlocking **[[Compute Units (40-CU)|40 CUs]]** roughly **1.8×**'s the GPU's compute throughput.
 
 Nothing here phones home — the models and the chat run entirely on your BC-250.
+
+## Community research
+
+Two repositories by **akandr** are worth reading if you want to go further on
+this board:
+
+- **[bc250](https://github.com/akandr/bc250)** — setting the board up for Ollama and Vulkan inference, plus image generation with stable-diffusion.cpp.
+- **[bc250-rocm](https://github.com/akandr/bc250-rocm)** — ROCm/HIP made to work on gfx1013, with the driver patches, the recipe and the measurements.
+
+The second one answers a question we are asked often: why Vulkan and not ROCm.
+Its comparison puts ROCm decode at roughly **40 to 63 percent of Vulkan** across
+most models tested, with one model close to parity. That measurement was taken
+on someone else's board, which is exactly what makes it worth citing here.
+
+It also carries a warning worth repeating. Under sustained load a GPU page fault
+can escalate to a GPU reset, and on this hardware the reset takes the machine
+with it. The captured trace shows the reset itself succeeding, and the host then
+stalling on a clocksource watchdog. This is not a board to leave running
+unattended on work that matters.
