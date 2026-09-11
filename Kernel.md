@@ -34,7 +34,7 @@ The `skillfishos-kernel` package is a few KB; its `postinst` schedules an out-of
 
 ## Switching kernels & cleaning up
 
-Use the **Kernel Manager** app (`skillfish-kernel-manager`) — see [[Apps]]. It lists every installed kernel with its flavour, size and running/default badges, lets you set the permanent GRUB default or boot one once, and can **completely uninstall** a kernel (image + headers + modules) so they don't pile up. Guardrails: it never removes the running kernel or the last remaining one, and it moves the GRUB default off a kernel before removing it.
+Use the **Kernel** section of the [[SkillFishOS Control Center]] (`skillfish-control-center`, or the `skillfish-kernel-manager` command, which opens that same section). It lists every installed kernel with its flavour, size and running/default badges, lets you set the permanent GRUB default or boot one once, and can **completely uninstall** a kernel (image + headers + modules) so they don't pile up. Guardrails: it never removes the running kernel or the last remaining one, and it moves the GRUB default off a kernel before removing it.
 
 ## Build it yourself
 

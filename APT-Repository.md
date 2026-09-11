@@ -49,12 +49,10 @@ So `apt update && apt full-upgrade`, the **[[SkillFishOS Hub]]**, or KDE **Disco
 | Package | Notes |
 |---|---|
 | `skillfishos-kernel` | thin wrapper that fetches the full kernel `.deb` from the GitHub Release |
-| `skillfish-tuner` | [[SkillFishOS Tuner]] |
+| `skillfish-control-center` | [[SkillFishOS Control Center]] — the merged Tuner/Fan/Monitor/Games/Profiles/Kernel/Snapshots/AI/Emulators/Console/ISO window |
 | `skillfish-hub` | [[SkillFishOS Hub]] |
-| `skillfish-ai-panel` | on-device AI panel |
-| `skillfish-monitor` | live sensor charts |
-| `skillfish-kernel-manager` | kernel chooser / remover |
-| `skillfish-iso-mount` | Dolphin ISO mounting |
+| `skillfish-tuner`, `skillfish-monitor`, `skillfish-fan`, `skillfish-kernel-manager`, `skillfish-snapshots`, `skillfish-ai-panel` | keep the daemons/helpers behind the Control Center's sections; their commands just open the matching section |
+| `skillfish-iso-mount` | Dolphin ISO mounting, also backs the Control Center's ISO section |
 | `skillfish-menu` | the "SkillFishOS" submenu |
 
 `i386` is populated by `reprepro flood` so the `Architecture: all` packages resolve on every arch.

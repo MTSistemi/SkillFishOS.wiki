@@ -4,19 +4,17 @@ SkillFishOS ships the **tools**, not the games — you bring your own games and 
 
 ## PC gaming
 
-- **Steam** (+ Big-Picture), **Heroic** (Epic/GOG), **Proton**.
-- **gamescope** with **FSR 1 / NIS** upscaling, **GameMode**, **MangoHud** for the on-screen overlay.
-- Vulkan via the **RADV** driver on the *Cyan Skillfish* GPU.
-
-> **FSR 4 is not available** — it's RDNA 4 hardware. Use gamescope (FSR1/NIS) or per-game [OptiScaler](https://github.com/optiscaler/OptiScaler) for upscaling.
+- **Steam** (+ Big-Picture), **Heroic** (Epic/GOG), **Proton** — **GE-Proton 11** installed and set as the default for both from the Control Center's Games section.
+- Our own **Mesa** build: **RADV** with compute queues and **FSR 4** support, applied per launcher or system-wide (system-wide needs the SkillFishOS kernel). FSR 4 is enabled per game through [OptiScaler](https://github.com/optiscaler/OptiScaler); gamescope's own **FSR 1 / NIS** upscaling is still there too.
+- **gamescope**, **GameMode** (arming the `scx_bpfland` scheduler), **MangoHud** for the on-screen overlay.
 
 ### CPU vs GPU bound
 
-Some titles — like *Black Myth: Wukong* gameplay — are **CPU/draw-call bound**: FPS don't scale with resolution or GPU clock. There, **CPU** stability and good cooling matter more than GPU clock. Other workloads (and the Wukong benchmark flythrough) **are** GPU-bound and benefit from the Tuner's **Performance** [[GPU Governor and Tuning|governor mode]]. See [[Benchmarks]].
+Some titles — like *Black Myth: Wukong* gameplay — are **CPU/draw-call bound**: FPS don't scale with resolution or GPU clock. There, **CPU** stability and good cooling matter more than GPU clock. Other workloads (and the Wukong benchmark flythrough) **are** GPU-bound and benefit from a higher ceiling — the Control Center Tuner section's **Performance** preset. See [[GPU Governor and Tuning]] and [[Benchmarks]].
 
 ## Console mode
 
-Install `skillfish-console` and a **"SkillFishOS Console (Big Picture)"** entry appears on the SDDM login screen: it boots straight into Steam's gamepad UI inside gamescope, SteamOS-style. Quitting Steam returns to the login screen. Session log: `~/.local/state/skillfish-console.log`. Resolution/refresh can be overridden with `GAMESCOPE_W/H/R`.
+The Control Center's **Console** section launches Steam Big Picture inside gamescope right now; `skillfish-console` also adds a **"SkillFishOS Console (Big Picture)"** entry on the SDDM login screen for booting straight into it, SteamOS-style. Quitting Steam returns to the login screen. Session log: `~/.local/state/skillfish-console.log`. Resolution/refresh can be overridden with `GAMESCOPE_W/H/R`.
 
 ## Emulation
 
@@ -25,7 +23,7 @@ Install `skillfish-console` and a **"SkillFishOS Console (Big Picture)"** entry 
 
 ## Get the most out of it
 
-- Set a profile in the **[[SkillFishOS Tuner]]** (Performance/Turbo), pick **Performance** governor mode for GPU-bound games, and keep the fan high.
+- Pick a **[[SkillFishOS Control Center]]** Profile (Quiet/Balanced/Performance), or dial in a higher ceiling in the Tuner section for GPU-bound games, and keep the fan high.
 - Unlock **[[Compute Units (40-CU)|40 CUs]]** for the extra compute throughput.
 - Grow the **[[Memory VRAM and GTT|UMA VRAM]]** if a game wants more dedicated GPU memory.
 - Use **MangoHud** to watch FPS and frametimes; the live **HUD** shows clocks/temps/power.

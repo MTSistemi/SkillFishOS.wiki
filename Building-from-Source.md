@@ -6,7 +6,7 @@ Everything SkillFishOS does is documented and reproducible. The repo is **[MTSis
 
 | Path | What |
 |---|---|
-| `apps/` | the native PyQt6 apps (tuner, ai-panel, monitor, kernel-manager, hub, iso-mount) + build scripts |
+| `apps/` | the native PyQt6 apps (control-center, plus the older tuner/ai-panel/monitor/kernel-manager/fan/snapshots components that still carry daemons and helpers, hub, iso-mount) + build scripts |
 | `kernel-build/` | the `linux-tkg` recipe + BC-250 userpatches |
 | `system/` | a snapshot of the live system config (`/usr/local/bin`, systemd units, `/etc`, boot/login branding, KDE config for `/etc/skel`) — a reproducible mirror |
 | `theme/` | the steampunk theme (GRUB/Plymouth/SDDM/Plasma/icons/cursors/Kvantum/wallpapers) |

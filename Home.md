@@ -13,7 +13,7 @@ SkillFishOS takes the cheap, abundant **AMD BC-250** — a semi-custom APU from 
 | | |
 |---|---|
 | Board | AMD BC-250 (*Cyan Skillfish*, `GFX1013`) |
-| CPU | AMD Zen 2 (*Oberon*), 6 cores active — OC to **3.9 GHz** (Turbo), **4.0 GHz** validated |
+| CPU | AMD Zen 2 (*Oberon*), 6 cores active — OC up to **4.0 GHz** validated |
 | GPU | RDNA 2, 24 CUs default → **40 CUs unlockable** (~11,330 GFLOPS fp32) |
 | Memory | 16 GB GDDR6 (shared / UMA) |
 | Base distro | Debian **sid**, KDE Plasma 6 (Wayland) |
@@ -24,13 +24,13 @@ The BC-250 is fantastic value but a difficult target: non-standard SMU clock con
 
 - 📥 **[[Installation]]** — editions, download, installer, first boot
 - 🐧 **[[Kernel]]** — the custom `linux-tkg` 7.2.0, three flavours
-- 🎛️ **[[SkillFishOS Tuner]]** — overclock/undervolt/fan/VRAM/CU, no terminal
+- 🎛️ **[[SkillFishOS Control Center]]** — Tuner/Fan/Monitor/Games/Profiles/Kernel/Snapshots/AI, one window
 - 🛒 **[[SkillFishOS Hub]]** — the Discover-style software centre (APT + Flatpak + Snap)
 - 📦 **[[APT Repository]]** — the signed `aetherium` repo & how updates work
 
 ## Tuning & hardware
 
-- ⚡ **[[GPU Governor and Tuning]]** — clock control, Balanced/Performance, the voltage curve (read this before pushing clocks!)
+- ⚡ **[[GPU Governor and Tuning]]** — the V/F curve, the ceiling, the three presets (read this before pushing clocks!)
 - 🔧 **[[CPU Overclock and Undervolt]]**
 - 🧩 **[[Compute Units (40-CU)]]**
 - 🧠 **[[Memory VRAM and GTT]]**

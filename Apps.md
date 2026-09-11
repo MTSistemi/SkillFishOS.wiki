@@ -4,18 +4,12 @@ SkillFishOS ships a suite of **native PyQt6 apps**, grouped under a dedicated **
 
 | App | Package | What it does |
 |---|---|---|
-| **[[SkillFishOS Tuner\|SkillFishOS-Tuner]]** | `skillfish-tuner` | Overclock/undervolt CPU & GPU, UMA VRAM, live Compute Units, governor mode — no terminal. The fan moved out to its own app, so one place writes the PWM instead of two |
-| **AI** | `skillfish-ai-panel` | One-click on-device LLM engine (Unsloth Studio on Vulkan) — see [[On-device AI]] |
-| **Monitor** | `skillfish-monitor` | Live charts: temperature / frequency / voltage / fan |
-| **Kernel Manager** | `skillfish-kernel-manager` | Pick the boot kernel (default/once) and **completely uninstall** old kernels |
-| **ISO Mount** | `skillfish-iso-mount` | Mount/unmount disk images from the Dolphin context menu (udisks2, no GNOME) |
+| **[[SkillFishOS Control Center\|SkillFishOS-Control-Center]]** | `skillfish-control-center` | One window: Status, Tuner (CPU/GPU/Cores/CU/VRAM), Fan, Monitor, Games, Profiles, Kernel, Snapshots, AI, Emulators, Console, ISO — no terminal |
 | **[[SkillFishOS Hub\|SkillFishOS-Hub]]** | `skillfish-hub` | Discover-style software centre across APT + Flatpak + Snap |
 | **Base** | `skillfish-base` | Hardware **watchdog** (auto-reboot on hard hangs) + boot-time **freeze detector** with desktop notification |
-| **Console** | `skillfish-console` | SteamOS-style **"SkillFishOS Console (Big Picture)"** session on the SDDM login screen |
 | **Remote Manager** | `skillfish-dashboard` | Control the machine from a browser on the LAN: telemetry, controls, fan, desktop over KVM, terminal, on-device AI, packages. PAM login, and it only accepts connections from the networks the machine is attached to |
-| **Fan Control** | `skillfish-fan` | The fan curve, with a lead so the speed rises before the temperature does. It also tells you when the board's firmware keeps the fan to itself and the curve cannot bite |
-| **Snapshots** | `skillfish-snapshots` | Btrfs snapshots and rollback, without a manual |
-| **Emulators** | `skillfish-emulators` | The emulation stack set up for this hardware |
+
+Six packages that used to be standalone apps — `skillfish-tuner`, `skillfish-monitor`, `skillfish-fan`, `skillfish-kernel-manager`, `skillfish-snapshots`, `skillfish-ai-panel` — are still installed, but only for the daemons and helpers they carry (fan daemon, tuner helper, CU boot service, Unsloth launcher and updater). Their commands still work; each just opens the Control Center on the matching section. `skillfish-console` still adds the **"SkillFishOS Console (Big Picture)"** entry on the SDDM login screen, and `skillfish-emulators`/`skillfish-iso-mount` still back the Control Center's Emulators and ISO sections (the latter also keeps its Dolphin context-menu entry). See [[SkillFishOS Control Center]].
 
 ## The "SkillFishOS" menu
 

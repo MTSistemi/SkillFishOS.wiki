@@ -27,6 +27,6 @@ Toggle each backend on/off in **Sources**. Flatpak remotes are de-duplicated (sy
 
 ## Our own apps have pages too
 
-Each SkillFishOS app ships a MetaInfo file + local screenshots, so the Hub renders full app pages (screenshots, description, version, licence) for **Tuner, AI, Monitor, Kernel Manager and Hub** — not just third-party software.
+Each SkillFishOS app ships a MetaInfo file + local screenshots, so the Hub renders full app pages (screenshots, description, version, licence) for the **Control Center and Hub** — not just third-party software.
 
 See **[[APT Repository]]** for where the packages come from, and **[[Apps]]** for the full suite.

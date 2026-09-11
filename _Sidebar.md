@@ -8,7 +8,7 @@
 
 **Apps**
 - [[Apps]]
-- [[SkillFishOS Tuner]]
+- [[SkillFishOS Control Center]]
 - [[SkillFishOS Hub]]
 
 **Tuning & hardware**

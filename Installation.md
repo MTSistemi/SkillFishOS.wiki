@@ -42,11 +42,11 @@ See **[[Troubleshooting#the-machine-stops-right-after-grub-secure-boot]]** if yo
 
 - A first-boot service creates the Btrfs `.snapshots` subvolume and configures **Snapper + grub-btrfs**, so pre/post-update rollbacks appear in the GRUB menu after your first `apt` run.
 - The signed **APT repo** is already configured — `apt` and the **[[SkillFishOS Hub]]** keep the kernel and every native app up to date.
-- The **[[SkillFishOS Tuner]]** ships the safe **Stock** profile; opt into more performance whenever you like.
+- The **[[SkillFishOS Control Center]]** ships conservative CPU/GPU settings out of the box; opt into more performance whenever you like, from the Tuner section or a Profile.
 
 ## BIOS / UMA VRAM note
 
-The amount of memory reserved for the GPU (UMA VRAM) lives in the BIOS CMOS. The Tuner can change it for you (it writes the CMOS and asks for a reboot). See **[[Memory VRAM and GTT]]**.
+The amount of memory reserved for the GPU (UMA VRAM) lives in the BIOS CMOS. The Control Center's Tuner section can change it for you (it writes the CMOS and asks for a reboot). See **[[Memory VRAM and GTT]]**.
 
 ## Updating
 

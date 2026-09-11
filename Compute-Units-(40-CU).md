@@ -13,22 +13,21 @@ The BC-250's RDNA 2 GPU physically has **40 Compute Units**, but the driver boot
 
 ## Two ways it's enabled
 
-1. **Boot-time (kernel cmdline):** `amdgpu.bc250_cc_write_mode=3` makes `active_cu_number` go from 24 → 40 at GPU init. The **Tuner** flips this for you and reboots. It's a boot-time setting with no runtime toggle by itself.
+1. **Boot-time (kernel cmdline):** `amdgpu.bc250_cc_write_mode=3` makes `active_cu_number` go from 24 → 40 at GPU init. The **Control Center** flips this for you and reboots. It's a boot-time setting with no runtime toggle by itself.
 2. **Live, no reboot:** SkillFishOS routes up to 40 CUs **at runtime** through `umr`, restored at boot by the `skillfish-cu.service` systemd unit. You can toggle and test CUs while the system is running.
 
-## Manage them from the Tuner
+## Manage them from the Control Center
 
-The **[[SkillFishOS Tuner]]** has a live **Compute Unit grid**:
+The [[SkillFishOS Control Center]]'s Tuner section has a **CU** panel: a live grid of the 40 compute units, shown as **20 pairs** — green (active), red (off), grey (driver minimum, always on).
 
-- Each square = 1 CU — **green** = active, **red** = off.
 - Click a pair to toggle it (CUs are managed 2 at a time = 1 **WGP**).
-- Presets: **24 / 32 / 40 CU**, applied live with **«Apply live»**.
-- The first 3 pairs per row (24 CU) are the driver minimum and stay always on.
+- Type any count from 24 to 40 (in pairs), or click cells directly.
+- **Test CU** stresses a pair under `vkpeak` and checks for GPU errors/hangs.
 
 Or from the CLI: `skillfish-cu get` / `skillfish-cu <mask>`.
 
-## CU health test (silicon lottery)
+## Silicon lottery
 
-Not every chip is stable with all 40 CUs. The Tuner's **CU health test** enables each extra pair (WGP3–4) on its own, stresses it with `vkpeak`, and checks for GPU errors/hangs — so you can find a bad CU instead of chasing random crashes. It takes ~2–3 minutes and loads the GPU.
+Not every chip is stable with all 40 CUs. **Test CU** lets you enable each extra pair on its own and stress it, so you can find a bad CU instead of chasing random crashes.
 
 See **[[Benchmarks]]** for what the extra CUs do in real workloads.

@@ -5,7 +5,7 @@ The BC-250's CPU clock is also an **SMU** affair. SkillFishOS applies a persiste
 ## The shipped profile
 
 - **3700 MHz** with **Vid ≤ 1.325 V**, 6 cores active, **85 °C** thermal cap.
-- 3700 MHz is this chip's verified-stable maximum under an 85 °C cap; 3800 throttles back to 3700 reproducibly. The Tuner exposes up to **3.9 GHz (Turbo)** and **4.0 GHz** has been validated on good silicon.
+- 3700 MHz is this chip's verified-stable maximum under an 85 °C cap; 3800 throttles back to 3700 reproducibly. The Tuner section's CPU panel can sweep **3600–4000 MHz** with *Find my max*; **4.0 GHz** has been validated on good silicon.
 - **APU power sharing:** under a combined CPU+GPU load the APU eases the CPU to ~3450 MHz to stay in the power budget — by design, not instability. Under CPU-only load it holds 3700 MHz pinned right at the 85 °C guard.
 
 ## Thermal guard
@@ -14,21 +14,16 @@ The BC-250's CPU clock is also an **SMU** affair. SkillFishOS applies a persiste
 
 ## Undervolt
 
-Undervolting lowers temperatures and power draw. The Tuner's CPU **Undervolt** control offsets the factory voltage curve (0 = none, negative = less voltage). Too much makes the system unstable — use the Tuner's **Test** to apply, stress and roll back automatically if it isn't stable. There's a **Suggest UV** helper that proposes a starting offset for your target clock.
+Undervolting lowers temperatures and power draw. The Tuner section's CPU panel offsets the factory voltage curve in **6.25 mV** steps (0 = none, negative = less voltage). Too much makes the system unstable:
+
+- **Suggest UV** proposes a starting offset for your target clock.
+- **Find my max** sweeps 3600–4000 MHz to find the highest stable clock.
+- **Test 60 s** stresses the current setting for a minute, with a countdown and a **Stop** button. Values under test are never written to disk until you keep them.
 
 ## SMU contention
 
 The governor and the OC tool **both** talk to the SMU. Service ordering (`After=bc250-smu-oc.service`) and a lock prevent them from clashing during apply/detect — don't poke the SMU from two places at once.
 
-## Presets
+## Profiles
 
-The Tuner ships four ready CPU+GPU+fan presets:
-
-| Preset | CPU | GPU | Notes |
-|---|---|---|---|
-| **Stock** | 3500 MHz | 1500 MHz | Safe baseline (shipped on the ISO) |
-| **Performance** | 3700 MHz, ~-16 UV | 2000 MHz | Balanced + undervolted |
-| **Turbo** | higher | 2200 MHz | More performance, more heat |
-| **Crazy** | max | max | For benchmarking with good cooling |
-
-See **[[SkillFishOS Tuner]]** and **[[GPU Governor and Tuning]]**.
+Instead of a fixed CPU+GPU+fan table, the Control Center's **Profiles** section bundles a GPU ceiling, a CPU setting, a fan preset and a scheduler choice into one click: **Quiet**, **Balanced**, **Performance**, plus any you save yourself. See [[SkillFishOS Control Center]] and [[GPU Governor and Tuning]] for the GPU-side ceiling and its own Cautious/Balanced/Performance presets.

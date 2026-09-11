@@ -4,12 +4,12 @@ All numbers were captured on a **real BC-250** running SkillFishOS, with the set
 
 ## Black Myth: Wukong (1080p)
 
-The official **Wukong Benchmark Tool**, 1080p, mostly-High preset, ray tracing off.
+The official **Wukong Benchmark Tool**, 1080p, mostly-High preset, ray tracing off. Captured with the two GPU clock behaviors the governor could produce at the time — load-following vs. holding the top clock — which now map to a lower vs. a higher ceiling in the Control Center's Tuner section.
 
-| GPU governor mode | Avg FPS | 5%-low FPS | Notes |
+| GPU clock behavior | Avg FPS | 5%-low FPS | Notes |
 |---|---|---|---|
-| **Balanced** (load-target 0.70–0.95) | 100 | 92 | GPU averages ~1.67 GHz, backing off in CPU-bound scenes |
-| **Performance** (load-target 0.08–0.20) | **111** | **102** | GPU holds **2200 MHz** the whole run; GPU max ~85 °C |
+| **Load-following** | 100 | 92 | GPU averages ~1.67 GHz, backing off in CPU-bound scenes |
+| **Held at the ceiling** | **111** | **102** | GPU holds **2200 MHz** the whole run; GPU max ~85 °C |
 
 **+11%** average and **+11%** on the slowest frames, just from holding the clock — see [[GPU Governor and Tuning]]. (Gameplay, which is more CPU/draw-call bound, sees a smaller difference; the benchmark flythrough is heavier and GPU-bound.)
 
@@ -34,4 +34,4 @@ See [[Compute Units (40-CU)]]. Memory bandwidth measured ~**350–367 GB/s** (cl
 
 ## Reproduce them
 
-Use the **[[SkillFishOS Tuner]]** to apply the profile, set the **[[GPU Governor and Tuning|governor mode]]**, max the fan, and run your benchmark. The Tuner's live monitor records temperature/frequency/voltage/fan during the run.
+Use the **[[SkillFishOS Control Center]]**'s Tuner section to apply a curve/ceiling (or a preset — see [[GPU Governor and Tuning]]), the Fan section to raise the fan, and run your benchmark. The Monitor section records temperature/frequency/voltage/fan during the run.
