@@ -1,6 +1,6 @@
 # GPU Governor and Tuning
 
-> ⚠️ **Read the [Voltage curve](#the-voltage-curve--read-this) section before pushing GPU clocks.** The wrong curve can hard-freeze the whole machine.
+> **Warning:** **Read the [Voltage curve](#the-voltage-curve--read-this) section before pushing GPU clocks.** The wrong curve can hard-freeze the whole machine.
 
 ## Why a governor?
 

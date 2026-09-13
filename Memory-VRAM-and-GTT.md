@@ -8,7 +8,7 @@ The fixed slice reserved for the GPU is set in the **BIOS CMOS** via [`bc250_mem
 
 - It's **persistent** (battery-backed) and needs a **reboot** to take effect.
 - The **VRAM** panel of the [[SkillFishOS Control Center]]'s Tuner section exposes it: any value from **512 MB to 12 GB**, with 512 MB/1/2/4/6/8 GB presets, written to CMOS and applied at the next boot. 2048 MB is a normal, valid value — an older note calling it a known fault was wrong.
-- ⚠️ Don't reserve so much that the system is left short of RAM. It's reversible by clearing the CMOS (jumper on the board).
+- **Warning:** Don't reserve so much that the system is left short of RAM. It's reversible by clearing the CMOS (jumper on the board).
 
 ## GTT (shared, dynamic)
 

@@ -8,6 +8,12 @@ SkillFishOS ships a suite of **native PyQt6 apps**, grouped under a dedicated **
 | **[[SkillFishOS Hub\|SkillFishOS-Hub]]** | `skillfish-hub` | Discover-style software centre across APT + Flatpak + Snap |
 | **Base** | `skillfish-base` | Hardware **watchdog** (auto-reboot on hard hangs) + boot-time **freeze detector** with desktop notification |
 | **Remote Manager** | `skillfish-dashboard` | Control the machine from a browser on the LAN: telemetry, controls, fan, desktop over KVM, terminal, on-device AI, packages. PAM login, and it only accepts connections from the networks the machine is attached to |
+| **V/F Governor** | `skillfish-vf-governor` | The service that actually drives GPU voltage and frequency through the SMU, with a ceiling that heat and power can lower and give back. The Tuner is its face; this is the thing doing the work |
+| **Scheduler** | `skillfish-scx` | Loads `scx_bpfland` while a game runs and takes it out when the game quits. Armed by GameMode, not always on |
+| **Mesa for the BC-250** | `skillfish-mesa-gfx1013` | Our RADV build with the compute queues this GPU keeps closed in the stock driver. Per launcher or system-wide, from the Games section |
+| **First boot** | `skillfish-primo-avvio` | The window that opens once, on the first start of a freshly installed system, and lets you pick which software to install |
+| **Boot look** | `skillfish-boot` | The boot splash and the kernel command line: what the machine shows and what it is told before the desktop exists |
+| **Dolby Digital** | `skillfish-audio-dolby` | Live AC-3 5.1 encoding over HDMI and DisplayPort, for receivers that want a bitstream rather than PCM |
 
 Six packages that used to be standalone apps — `skillfish-tuner`, `skillfish-monitor`, `skillfish-fan`, `skillfish-kernel-manager`, `skillfish-snapshots`, `skillfish-ai-panel` — are still installed, but only for the daemons and helpers they carry (fan daemon, tuner helper, CU boot service, Unsloth launcher and updater). Their commands still work; each just opens the Control Center on the matching section. `skillfish-console` still adds the **"SkillFishOS Console (Big Picture)"** entry on the SDDM login screen, and `skillfish-emulators`/`skillfish-iso-mount` still back the Control Center's Emulators and ISO sections (the latter also keeps its Dolphin context-menu entry). See [[SkillFishOS Control Center]].
 

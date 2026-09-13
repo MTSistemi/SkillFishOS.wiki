@@ -1,23 +1,22 @@
 # Installation
 
-SkillFishOS 26.06 "Aetherium" ships as three installable editions, each ~6.2 GB, built with penguins-eggs and verified to boot the matching kernel. The live system boots in **English**; you choose your language during install.
+SkillFishOS 26.06.5 "Aetherium" ships as two installable editions, about 2.9 GB each, built with live-build and verified to boot the matching kernel. The live system boots in **English**; you choose your language during install.
 
 ## Editions
 
 | Edition | Kernel | For |
 |---|---|---|
-| **BC-250** | `7.2.0-skillfishos` (`-march=znver2`) | The AMD BC-250 board (recommended) |
-| **Generic** | `7.2.0-skillfishos-generic` (`-march=x86-64`) | Ordinary PCs & virtual machines |
-| **Slim** | `7.2.0-skillfishos-slim` | BC-250 only, ultra-lean module set |
+| **BC-250** | `7.2.5-skillfishos` (`-march=znver2`) | The AMD BC-250 board (recommended) |
+| **Generic** | `7.2.5-skillfishos-x64` (`-march=x86-64`) | Ordinary PCs & virtual machines |
 
-Download from **[SourceForge](https://sourceforge.net/projects/skillfishos/files/26.06-Aetherium/)**.
+Download from **[SourceForge](https://sourceforge.net/projects/skillfishos/files/26.06.5-Aetherium/)**.
 
 ## Write the ISO
 
 Flash to an 8 GB+ USB stick with your tool of choice:
 
 ```bash
-sudo dd if=SkillFishOS-26.06-Aetherium-BC250-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync
+sudo dd if=SkillFishOS-26.06.5-Aetherium-BC250-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
 (or balenaEtcher / Ventoy / Rufus). Replace `/dev/sdX` with your USB device — double-check it.
@@ -35,7 +34,7 @@ See **[[Troubleshooting#the-machine-stops-right-after-grub-secure-boot]]** if yo
 1. Boot the USB stick (the live desktop comes up in English).
 2. Launch **Install SkillFishOS** (Calamares).
 3. Pick your language, keyboard, timezone, disk and user.
-4. On the **BC-250**, install to the internal NVMe/eMMC; the installer shows the release name **"SkillFishOS 26.06 Aetherium"**.
+4. On the **BC-250**, install to the internal NVMe/eMMC; the installer shows the release name **"SkillFishOS 26.06.5 Aetherium"**.
 5. Reboot and remove the stick.
 
 ## First boot

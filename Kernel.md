@@ -1,6 +1,6 @@
 # Kernel
 
-SkillFishOS ships a custom **`linux-tkg` 7.2.0-skillfishos** kernel, built from [Frogging-Family/linux-tkg](https://github.com/Frogging-Family/linux-tkg) with BC-250 patches.
+SkillFishOS ships a custom **`linux-tkg` 7.2.5-skillfishos** kernel, built from [Frogging-Family/linux-tkg](https://github.com/Frogging-Family/linux-tkg) with BC-250 patches.
 
 ## What's in it
 
@@ -10,15 +10,14 @@ SkillFishOS ships a custom **`linux-tkg` 7.2.0-skillfishos** kernel, built from 
   - **40-CU unlock** (opt-in via `amdgpu.bc250_cc_write_mode=3` — see [[Compute Units (40-CU)]]).
   - The cosmetic *"RDSEED is not reliable…"* boot spam silenced.
 
-## Three flavours
+## Two flavours
 
-| Flavour | `-march` | Target |
-|---|---|---|
-| **main** | `znver2` | AMD BC-250 (Zen 2) |
-| **generic** | `x86-64` | ordinary PCs & VMs |
-| **slim** | `znver2` | BC-250 only, lean module set |
+| Flavour | Package | `-march` | Target |
+|---|---|---|---|
+| **BC-250** | `linux-image-7.2.5-skillfishos` | `znver2` | AMD BC-250 (Zen 2) |
+| **x64** | `linux-image-7.2.5-skillfishos-x64` | `x86-64` | ordinary PCs & VMs |
 
-All three are the same source/patches; they differ in compiler target and module coverage. The **slim** build trims the module set to what the BC-250 actually uses.
+Both are the same source and the same patch set; they differ in compiler target. The BC-250 build is compiled for Zen 2 and will not boot on an Intel machine, which is why the Generic edition of the ISO carries the x64 one.
 
 ## Install / update
 
@@ -28,9 +27,9 @@ The full kernel image is ~152 MB, which exceeds the GitHub Pages 100 MB limit, s
 sudo apt install skillfishos-kernel
 ```
 
-The `skillfishos-kernel` package is a few KB; its `postinst` schedules an out-of-band `systemd-run` unit that waits for the dpkg lock, downloads the real `.deb` from the [Release](https://github.com/MTSistemi/SkillFishOS/releases/tag/kernel-7.2.0-skillfishos) and installs it.
+The `skillfishos-kernel` package is a few KB; its `postinst` schedules an out-of-band `systemd-run` unit that waits for the dpkg lock, downloads the real `.deb` from the [Release](https://github.com/MTSistemi/SkillFishOS/releases/tag/kernel-7.2.5-skillfishos) and installs it.
 
-> ⚠️ The full kernel `.deb` must **never** be `dpkg -i`-ed from inside another package's `postinst` — that deadlocks the dpkg lock (exit 100). The wrapper sidesteps this with the out-of-band unit.
+> **Warning:** the full kernel `.deb` must **never** be `dpkg -i`-ed from inside another package's `postinst` — that deadlocks the dpkg lock (exit 100). The wrapper sidesteps this with the out-of-band unit.
 
 ## Switching kernels & cleaning up
 
