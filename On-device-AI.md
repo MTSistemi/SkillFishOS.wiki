@@ -43,7 +43,7 @@ Nothing here phones home — the models and the chat run entirely on your BC-250
 Two repositories by **akandr** are worth reading if you want to go further on
 this board:
 
-- **[bc250](https://github.com/akandr/bc250)** — their own recipe for the board, built on Ollama and Vulkan inference, plus image generation with stable-diffusion.cpp. SkillFishOS has not shipped Ollama since 26.08; the recipe is worth reading anyway for how it gets Vulkan working.
+- **[bc250](https://github.com/akandr/bc250)** — their own recipe for the board, on a different inference stack from ours, plus image generation with stable-diffusion.cpp. Worth reading for how it gets Vulkan working on this GPU.
 - **[bc250-rocm](https://github.com/akandr/bc250-rocm)** — ROCm/HIP made to work on gfx1013, with the driver patches, the recipe and the measurements.
 
 The second one answers a question we are asked often: why Vulkan and not ROCm.
