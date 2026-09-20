@@ -52,7 +52,15 @@ The fan curve, the sensors it reads from, a lead so the speed rises before the t
 
 ## Monitor
 
-One chart per quantity, each with its real unit: temperatures (CPU/GPU/VRM/system/NVMe), clocks, load, power, voltages, fan, memory (RAM/VRAM/GTT) — plus one bar per CPU thread. **REC** writes a `.sfmon` file (CSV); **Open** reloads one with a time scrubber. CSV export is available too.
+One chart per quantity, each with its real unit: temperatures (CPU/GPU/VRM/system/NVMe), clocks, load, **three separate wattages** (the whole board, the CPU and the GPU), voltages, fan, memory (RAM/VRAM/GTT) — plus one bar per CPU thread. **REC** writes a `.sfmon` file (CSV); **Open** reloads one with a time scrubber. CSV export is available too.
+
+Every chart keeps a floor under its y axis, so a value that barely moves looks like it barely moves: a fan wandering thirty RPM used to fill its whole box. Under each legend value a small bar fills to where that number sits on the axis.
+
+**Power, and a correction.** What the Monitor used to label "GPU" was `power1_average`, which on this APU is the draw of the *whole package*: around 30 W at idle while the graphics pull about 4 W. The SMU's metrics table keeps the three apart, and since 26.09.36 they are shown apart. The in-game HUD deliberately keeps the whole-board figure and labels it **APU**.
+
+**GDDR6 memory temperature.** Each memory chip has a JEDEC sensor inside it that no `hwmon` exposes: it answers only to the SMU, and only after a payload is written into the SMU's SRAM. The card shows all eight on a drawing of the real board, with the hottest called out, and a chart of the spread (hottest / average / coldest) over time. The reading starts when you press the button and stops when you press it again — nothing runs on its own. Needs `skillfish-gddr6`, and a BC-250 with the stock P3.0 BIOS.
+
+⚠️ Which sensor is which physical chip is **not** known: the eight positions in the drawing are real, taken from the board's own CAD, but the order the SMU answers in is documented nowhere. The number on a chip is the order, not a part designator.
 
 Screenshot: <https://skillfishos.com/screenshots/control-center-monitor.png>.
 

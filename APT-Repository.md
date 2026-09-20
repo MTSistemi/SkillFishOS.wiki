@@ -54,6 +54,7 @@ So `apt update && apt full-upgrade`, the **[[SkillFishOS Hub]]**, or KDE **Disco
 | `skillfish-tuner`, `skillfish-monitor`, `skillfish-fan`, `skillfish-kernel-manager`, `skillfish-snapshots`, `skillfish-ai-panel` | keep the daemons/helpers behind the Control Center's sections; their commands just open the matching section |
 | `skillfish-iso-mount` | Dolphin ISO mounting, also backs the Control Center's ISO section |
 | `skillfish-menu` | the "SkillFishOS" submenu |
+| `skillfish-gddr6` | the memory chips' own temperature sensors, read through the SMU. Recommended by the Control Center, not required: it writes a payload into the SMU's SRAM, so it can be removed on its own. BC-250 with the stock P3.0 BIOS only |
 
 `i386` is populated by `reprepro flood` so the `Architecture: all` packages resolve on every arch.
 
