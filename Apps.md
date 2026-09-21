@@ -5,7 +5,7 @@ SkillFishOS ships a suite of **native PyQt6 apps**, grouped under a dedicated **
 | App | Package | What it does |
 |---|---|---|
 | **[[SkillFishOS Control Center\|SkillFishOS-Control-Center]]** | `skillfish-control-center` | One window: Status, Tuner (CPU/GPU/Cores/CU/VRAM), Fan, Monitor, Games, Profiles, Kernel, Snapshots, AI, Emulators, Console, ISO — no terminal |
-| **[[SkillFishOS Hub\|SkillFishOS-Hub]]** | `skillfish-hub` | Discover-style software centre across APT + Flatpak + Snap |
+| **[[SkillFishOS Hub\|SkillFishOS-Hub]]** | `skillfish-hub` | Software centre across APT + Flatpak + Snap. **Use it for system updates instead of Discover**, which leaves the next ISO |
 | **Base** | `skillfish-base` | Hardware **watchdog** (auto-reboot on hard hangs) + boot-time **freeze detector** with desktop notification |
 | **Remote Manager** | `skillfish-dashboard` | Control the machine from a browser on the LAN: telemetry, controls, fan, desktop over KVM, terminal, on-device AI, packages. PAM login, and it only accepts connections from the networks the machine is attached to |
 | **V/F Governor** | `skillfish-vf-governor` | The service that actually drives GPU voltage and frequency through the SMU, with a ceiling that heat and power can lower and give back. The Tuner is its face; this is the thing doing the work |
@@ -14,6 +14,9 @@ SkillFishOS ships a suite of **native PyQt6 apps**, grouped under a dedicated **
 | **First boot** | `skillfish-primo-avvio` | The window that opens once, on the first start of a freshly installed system, and lets you pick which software to install |
 | **Boot look** | `skillfish-boot` | The boot splash and the kernel command line: what the machine shows and what it is told before the desktop exists |
 | **Dolby Digital** | `skillfish-audio-dolby` | Live AC-3 5.1 encoding over HDMI and DisplayPort, for receivers that want a bitstream rather than PCM |
+| **GDDR6 temperature** | `skillfish-gddr6` | Reads the temperature of the eight GDDR6 chips on demand, through a payload in the SMU's SRAM. Recommended by the Control Center, and removable on its own for anyone who would rather not have firmware touched |
+| **Video encoder** | `skillfish-vaapi-encoder` | VA-API driver that encodes H.264 and HEVC on the 40 compute units, since the BC-250 has no video engine. Switches itself on only on a BC-250 |
+| **Desktop guard** | `skillfish-desktop-guard` | No files: a protected package that depends on KDE Plasma, so no update (Discover included) can remove the desktop while Debian is rebuilding Qt and KDE. Pulled in by `skillfish-base` |
 
 Six packages that used to be standalone apps — `skillfish-tuner`, `skillfish-monitor`, `skillfish-fan`, `skillfish-kernel-manager`, `skillfish-snapshots`, `skillfish-ai-panel` — are still installed, but only for the daemons and helpers they carry (fan daemon, tuner helper, CU boot service, Unsloth launcher and updater). Their commands still work; each just opens the Control Center on the matching section. `skillfish-console` still adds the **"SkillFishOS Console (Big Picture)"** entry on the SDDM login screen, and `skillfish-emulators`/`skillfish-iso-mount` still back the Control Center's Emulators and ISO sections (the latter also keeps its Dolphin context-menu entry). See [[SkillFishOS Control Center]].
 
