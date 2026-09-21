@@ -22,7 +22,32 @@ The BC-250's DisplayPort **HPD (hot-plug detect) is broken**. A daemon (`skillfi
 
 ## A bad update broke something
 
-Every `apt` transaction takes a Btrfs snapshot **before and after**. Reboot, pick the pre-update snapshot from the **GRUB** menu, and you're back. `@home` is separate, so user data is untouched. See [[APT Repository]].
+Every `apt` transaction takes a Btrfs snapshot **before and after**, Discover's included. The snapshots in the **GRUB** menu boot **read-only**: good for looking around and copying files out, not for going on working. To really go back, from a terminal or a text console (Ctrl+Alt+F3):
+
+```
+sudo skillfish-rollback --elenco      # list the snapshots
+sudo skillfish-rollback <number>      # the "pre" one before the bad update
+sudo reboot
+```
+
+`sudo skillfish-rollback --annulla` undoes the rollback. `@home` is separate, so your files stay as they are now. See [[APT Repository]].
+
+## An update removed the KDE desktop
+
+**Symptom:** after updating from **Discover**, Plasma is gone: no desktop, no Dolphin, no Konsole, no Control Center or Hub. Only the Big Picture session is left.
+
+**Cause:** Debian sid was moving Qt from 6.10 to 6.11 before KDE had been rebuilt for it. apt holds the new Qt back in that situation; Discover (PackageKit) removed about 270 packages instead. See [issue #87](https://github.com/MTSistemi/SkillFishOS/issues/87). Since packages `26.09.41`, `skillfish-desktop-guard` stops any updater from doing this, and since `26.09.42` the Hub removes Discover. **Update from the [[SkillFishOS Hub]].**
+
+**Fix, with snapshots:** go back to the snapshot taken right before that update, as in the section above. It is the cleanest way.
+
+**Fix, without snapshots:** from a text console (Ctrl+Alt+F3), log in and run
+
+```
+curl -fsSLo repair.sh https://skillfishos.com/repair.sh
+sudo bash repair.sh
+```
+
+It reads from `/var/log/apt/history.log` what that update removed, shows what it is going to do and asks before doing it. While Debian is still rebuilding KDE it takes the Qt 6.10 versions from Debian testing through a temporary source, which it removes at the end. It removes nothing, it does not touch `/home`, and it installs `skillfish-desktop-guard`. Reboot when it says *Done*. `--dry-run` only shows the plan. On systems updated to `26.09.43` or later the same script is installed as `skillfish-repair-desktop`.
 
 ## The machine stops right after GRUB (Secure Boot)
 
