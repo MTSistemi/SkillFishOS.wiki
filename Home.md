@@ -23,7 +23,7 @@ The BC-250 is fantastic value but a difficult target: non-standard SMU clock con
 ## Start here
 
 - **[[Installation]]** — editions, download, installer, first boot
-- **[[Kernel]]** — the custom `linux-tkg` 7.2.6, two flavours
+- **[[Kernel]]** — the custom `linux-tkg` 7.2.9, two flavours
 - **[[SkillFishOS Control Center]]** — Status, Tuner, Fan, Monitor, Games, Profiles, Kernel, Snapshots, AI, Emulators, Console, ISO, one window
 - **[[SkillFishOS Hub]]** — the Discover-style software centre (APT + Flatpak + Snap)
 - **[[APT Repository]]** — the signed `aetherium` repo & how updates work
