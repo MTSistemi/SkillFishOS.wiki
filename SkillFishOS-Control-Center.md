@@ -18,7 +18,7 @@ Full walkthrough with screenshots: <https://skillfishos.com/en/docs/control-cent
 | **Tuner** | GPU voltage/frequency curve, CPU, Cores, CU, VRAM, Advanced, Test |
 | **Fan** | Fan curve, sensors, lead, safety limits |
 | **Monitor** | Live charts, recording to `.sfmon` |
-| **Games** | Mesa build, scheduler, FSR 4, GE-Proton |
+| **Games** | Mesa build, scheduler, FSR 4, GE-Proton, frame generation (FreeFG) |
 | **Profiles** | Quiet / Balanced / Performance, one click |
 | **Kernel** | Installed kernels, default, boot once, uninstall |
 | **Snapshots** | Btrfs snapshots and maintenance schedule |
@@ -66,7 +66,7 @@ Screenshot: <https://skillfishos.com/screenshots/control-center-monitor.png>.
 
 ## Games
 
-Our Mesa build (RADV with compute queues and FSR 4 support), applied per launcher (Steam, Heroic) or system-wide (needs the SkillFishOS kernel); the `scx_bpfland` scheduler armed through GameMode; FSR 4 through OptiScaler; GE-Proton 11 install, set as default for Steam and Heroic. See [[Gaming and Emulation]].
+Our Mesa build (RADV with compute queues and FSR 4 support), applied per launcher (Steam, Heroic) or system-wide (needs the SkillFishOS kernel); the `scx_bpfland` scheduler armed through GameMode; FSR 4 through OptiScaler; GE-Proton 11 install (checked against its published sha512), set as default for Steam and Heroic; **frame generation** per game through FreeFG (since 26.11.3). See [[Gaming and Emulation]].
 
 Screenshot: <https://skillfishos.com/screenshots/control-center-giochi.png>.
 

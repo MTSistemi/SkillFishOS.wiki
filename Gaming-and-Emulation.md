@@ -8,6 +8,15 @@ SkillFishOS ships the **tools**, not the games — you bring your own games and 
 - Our own **Mesa** build: **RADV** with compute queues and **FSR 4** support, applied per launcher or system-wide (system-wide needs the SkillFishOS kernel). FSR 4 is enabled per game through [OptiScaler](https://github.com/optiscaler/OptiScaler); gamescope's own **FSR 1 / NIS** upscaling is still there too.
 - **gamescope**, **GameMode** (arming the `scx_bpfland` scheduler), **MangoHud** for the on-screen overlay.
 
+### Frame generation (FreeFG)
+
+Since 26.11.3 the Control Center's **Games** section (and the Remote Manager's Games page) installs [FreeFG](https://github.com/daniel-h-0/freefg) by daniel-h-0 (MIT) one game at a time: Intel's XeSS frame generation with shaders written for the BC-250, together with FSR 4. The list shows every Steam and Heroic game with FreeFG's own verdict; **Install in the game** and **Remove from the game** do the rest, with the launcher closed.
+
+- Measured on a BC-250, Cyberpunk 2077 at 1080p Quality: about **130 fps shown against 90**. They are generated frames: the game itself still runs at about 65, and latency goes up a little.
+- In the game, pick DLSS, FSR or XeSS as the upscaler and leave the game's own frame generation off.
+- In a FreeFG game, GE-Proton's own FSR 4 (the switch in the FSR 4 card) is turned off for that game only, because FreeFG brings its own; removing FreeFG puts the game's launcher settings back exactly as they were.
+- FreeFG's version is pinned and checked by hash; it is also available from a terminal as `skillfish-freefg`.
+
 ### CPU vs GPU bound
 
 Some titles — like *Black Myth: Wukong* gameplay — are **CPU/draw-call bound**: FPS don't scale with resolution or GPU clock. There, **CPU** stability and good cooling matter more than GPU clock. Other workloads (and the Wukong benchmark flythrough) **are** GPU-bound and benefit from a higher ceiling — the Control Center Tuner section's **Performance** preset. See [[GPU Governor and Tuning]] and [[Benchmarks]].
