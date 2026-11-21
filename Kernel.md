@@ -1,6 +1,6 @@
 # Kernel
 
-SkillFishOS ships a custom **`linux-tkg` 7.2.9-skillfishos** kernel, built from [Frogging-Family/linux-tkg](https://github.com/Frogging-Family/linux-tkg) with BC-250 patches.
+SkillFishOS ships a custom **`linux-tkg` 7.3.4-skillfishos** kernel, built from [Frogging-Family/linux-tkg](https://github.com/Frogging-Family/linux-tkg) with BC-250 patches.
 
 ## What's in it
 
@@ -14,8 +14,8 @@ SkillFishOS ships a custom **`linux-tkg` 7.2.9-skillfishos** kernel, built from 
 
 | Flavour | Package | `-march` | Target |
 |---|---|---|---|
-| **BC-250** | `linux-image-7.2.9-skillfishos` | `znver2` | AMD BC-250 (Zen 2) |
-| **x64** | `linux-image-7.2.9-skillfishos-x64` | `x86-64` | ordinary PCs & VMs |
+| **BC-250** | `linux-image-7.3.4-skillfishos` | `znver2` | AMD BC-250 (Zen 2) |
+| **x64** | `linux-image-7.3.4-skillfishos-x64` | `x86-64` | ordinary PCs & VMs |
 
 Both are the same source and the same patch set; they differ in compiler target. The BC-250 build is compiled for Zen 2 and will not boot on an Intel machine, which is why the Generic edition of the ISO carries the x64 one.
 
@@ -27,7 +27,7 @@ The full kernel image is ~152 MB, which exceeds the GitHub Pages 100 MB limit, s
 sudo apt install skillfishos-kernel
 ```
 
-The `skillfishos-kernel` package is a few KB; its `postinst` schedules an out-of-band `systemd-run` unit that waits for the dpkg lock, downloads the real `.deb` from the [Release](https://github.com/MTSistemi/SkillFishOS/releases/tag/kernel-7.2.9-skillfishos) and installs it.
+The `skillfishos-kernel` package is a few KB; its `postinst` schedules an out-of-band `systemd-run` unit that waits for the dpkg lock, downloads the real `.deb` from the [Release](https://github.com/MTSistemi/SkillFishOS/releases/tag/kernel-7.3.4-skillfishos) and installs it.
 
 > **Warning:** the full kernel `.deb` must **never** be `dpkg -i`-ed from inside another package's `postinst` — that deadlocks the dpkg lock (exit 100). The wrapper sidesteps this with the out-of-band unit.
 

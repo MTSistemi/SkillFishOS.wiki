@@ -6,8 +6,8 @@ SkillFishOS 26.06.5 "Aetherium" ships as two installable editions, about 2.9 GB 
 
 | Edition | Kernel | For |
 |---|---|---|
-| **BC-250** | `7.2.9-skillfishos` (`-march=znver2`) | The AMD BC-250 board (recommended) |
-| **Generic** | `7.2.9-skillfishos-x64` (`-march=x86-64`) | Ordinary PCs & virtual machines |
+| **BC-250** | `7.2.5-skillfishos` in the image, `7.3.4` after the first update (`-march=znver2`) | The AMD BC-250 board (recommended) |
+| **Generic** | `7.2.5-skillfishos-x64` in the image, `7.3.4` after the first update (`-march=x86-64`) | Ordinary PCs & virtual machines |
 
 Download from **[SourceForge](https://sourceforge.net/projects/skillfishos/files/26.06.5-Aetherium/)**.
 
