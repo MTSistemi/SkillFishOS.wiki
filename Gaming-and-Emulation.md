@@ -14,7 +14,7 @@ Since 26.11.3 the Control Center's **Games** section (and the Remote Manager's G
 
 - Measured on a BC-250, Cyberpunk 2077 at 1080p Quality: about **130 fps shown against 90**. They are generated frames: the game itself still runs at about 65, and latency goes up a little.
 - In the game, pick DLSS, FSR or XeSS as the upscaler and leave the game's own frame generation off.
-- In a FreeFG game, GE-Proton's own FSR 4 (the switch in the FSR 4 card) is turned off for that game only, because FreeFG brings its own; removing FreeFG puts the game's launcher settings back exactly as they were.
+- In a FreeFG game, GE-Proton's own FSR 4 (the switch in the FSR 4 card) is turned off for that game only, because FreeFG brings its own; removing FreeFG puts the game's launcher settings back exactly as they were. Since 26.11.4 removing also deletes the earlier records FreeFG sets aside when it is reinstalled in the same game, but only those that say everything was put back; a record that still holds original files is kept.
 - FreeFG's version is pinned and checked by hash; it is also available from a terminal as `skillfish-freefg`.
 
 ### CPU vs GPU bound
