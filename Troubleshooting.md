@@ -68,8 +68,8 @@ It queues the request and explains the rest in your own language; at the next st
 **If the kernel was already installed before 27 August 2026, you still have the unsigned one.** The kernel package skips the download when that version is already present, so it will not fetch the signed build on its own. Replace it by hand — this is tested, not guessed:
 
 ```bash
-curl -fLO https://github.com/MTSistemi/SkillFishOS/releases/download/kernel-7.3.4-skillfishos/linux-image-7.3.4-skillfishos_7.3.4-1_amd64.deb
-sudo dpkg -i linux-image-7.3.4-skillfishos_7.3.4-1_amd64.deb
+curl -fLO https://github.com/MTSistemi/SkillFishOS/releases/download/kernel-7.3.7-skillfishos/linux-image-7.3.7-skillfishos_7.3.7-1_amd64.deb
+sudo dpkg -i linux-image-7.3.7-skillfishos_7.3.7-1_amd64.deb
 ```
 
 Use the file name that matches your kernel — add `-x64` if that is what you run. Check what you have with `uname -r`, and confirm the result with `sbverify --list /boot/vmlinuz-$(uname -r)`: it should name **SkillFishOS Secure Boot**.
