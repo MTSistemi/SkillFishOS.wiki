@@ -22,7 +22,7 @@ Undervolting lowers temperatures and power draw. The Tuner section's CPU panel o
 
 ## SMU contention
 
-The governor and the OC tool **both** talk to the SMU. Service ordering (`After=bc250-smu-oc.service`) and a lock prevent them from clashing during apply/detect — don't poke the SMU from two places at once.
+The governor and the OC tool **both** talk to the SMU. They take turns through one lock, `/run/skillfish-smu.lock` — a program of your own should take it too, and don't poke the SMU from two places at once.
 
 ## Profiles
 
