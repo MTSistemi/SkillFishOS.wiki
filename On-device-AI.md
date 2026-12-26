@@ -30,10 +30,18 @@ difference, it is the whole reason on-device AI is usable on this board.
 
 The full chat, Chat with Files (RAG), the model Hub page, parallel chats and Deep Research live inside Studio's own UI at <http://localhost:8888> — the Control Center handles engine control and the quick checks around it.
 
+## AI mode
+
+`skillfish-ai-mode on` closes the desktop and leaves its memory to the models. `skillfish-ai-mode off` brings the desktop back.
+
+Since 26.12.7 the screen shows the name of the model in use in large letters, how many tokens per second it writes, now and on average, and `nvtop` with the load of the GPU. Load another model and the name changes by itself.
+
+Before 26.12.7 some older installations ran the models on the CPU in AI mode, because the user was not in the `render` group. Now the engines ask for the GPU's groups themselves. Measured with Qwen3.8-2B Q4: 32 tokens/s on the CPU, 171 on the GPU.
+
 ## Tips
 
 - Bigger models need more memory: raise the GTT budget (and/or the UMA VRAM) before loading a large model.
-- The GPU governor's idle behaviour means the card drops to 350 MHz between prompts; under inference it ramps up. For sustained throughput pick a higher ceiling in the Tuner section's **Performance** preset (2100 MHz) — for pure compute the 2230 MHz point can help (with adequate voltage/cooling), but the validated-stable cap is 2200 MHz. See [[GPU Governor and Tuning]].
+- The GPU governor's idle behaviour means the card drops to 350 MHz between prompts; under inference it ramps up. For sustained throughput pick a higher ceiling in the Tuner section's **Performance** preset (2100 MHz). See [[GPU Governor and Tuning]].
 - Unlocking **[[Compute Units (40-CU)|40 CUs]]** roughly **1.8×**'s the GPU's compute throughput.
 
 Nothing here phones home — the models and the chat run entirely on your BC-250.

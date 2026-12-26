@@ -17,6 +17,14 @@ Since 26.11.3 the Control Center's **Games** section (and the Remote Manager's G
 - In a FreeFG game, GE-Proton's own FSR 4 (the switch in the FSR 4 card) is turned off for that game only, because FreeFG brings its own; removing FreeFG puts the game's launcher settings back exactly as they were. Since 26.11.4 removing also deletes the earlier records FreeFG sets aside when it is reinstalled in the same game, but only those that say everything was put back; a record that still holds original files is kept.
 - FreeFG's version is pinned and checked by hash; it is also available from a terminal as `skillfish-freefg`.
 
+### Direct3D 12 and GE-Proton 11-13 to 11-19
+
+These releases can show glitches in Direct3D 12 games: their vkd3d-proton skips a barrier after a buffer is cleared. On a BC-250 our test reads old data every single time with 11-19, and never with the fix. The Games page marks them.
+
+For GE-Proton11-19 there is a **Fix Direct3D 12** button, in the Control Center and in the web panel. It makes a second copy called `GE-Proton11-19-SkillFish` next to the original, and changes nothing else. Restart Steam or Heroic, then pick it for the game you want. The copy shares its files with the original and takes almost no space.
+
+To go back, pick another Proton. The sources of the fix and the script that builds it are in [`proton/`](https://github.com/MTSistemi/SkillFishOS/tree/main/proton).
+
 ### CPU vs GPU bound
 
 Some titles — like *Black Myth: Wukong* gameplay — are **CPU/draw-call bound**: FPS don't scale with resolution or GPU clock. There, **CPU** stability and good cooling matter more than GPU clock. Other workloads (and the Wukong benchmark flythrough) **are** GPU-bound and benefit from a higher ceiling — the Control Center Tuner section's **Performance** preset. See [[GPU Governor and Tuning]] and [[Benchmarks]].

@@ -50,7 +50,7 @@ Climbing, the governor adds 10 mV over the curve, and no single step is longer t
 
 Drag the knots on the Tuner section's chart, or edit the table beside it, to write your own curve and ceiling above what the three presets offer. **Apply** runs it on trial for 25 seconds — watch the Monitor section for temperature/frequency/voltage/fan — and only **Keep** makes it permanent. The Tuner's **Test** panel also runs `vkpeak` on demand, with the helper log alongside it, so you can validate stability before keeping a setting.
 
-Above 2100 MHz raise the voltage first, go up 25–50 MHz at a time and test 30 minutes at each step. 1129 mV is the hardware limit, and above 2200 MHz the firmware refuses the request.
+Above 2100 MHz raise the voltage first, go up 25–50 MHz at a time and test 30 minutes at each step. Since 26.12.7 the governor stops at **1075 mV**: at 1110 mV our board froze at the second climb to 2100 MHz, twice out of twice, while at 1060 and 1075 mV it did 84 and 116 climbs without a fault. A knot that asks for more is not used, and the clock stays on the last one that fits. Above 2200 MHz the firmware refuses the request.
 
 ## Memory clock
 
